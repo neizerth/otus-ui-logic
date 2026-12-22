@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>02 · template</title>
+  <link rel="stylesheet" href="/shared/demo.css" />
+</head>
+<body>
+  <div class="page">
+    <p class="nav"><a href="/02-templates/">← шаблоны</a></p>
+    <p class="kicker">02 · шаблоны · хороший способ</p>
+    <h1>Тег <code>&lt;template&gt;</code></h1>
+    <p class="lead">Разметка лежит в HTML. Скрипт только клонирует заготовку и подставляет текст.</p>
+
+    <div class="card">
+      <ul id="list"></ul>
+    </div>
+
+    <p class="note good">
+      Шаблон не виден на странице, пока его не склонировали. Правила списка сюда не попадают.
+    </p>
+  </div>
+
+  <!-- Заготовка одной строки списка. Браузер её не показывает. -->
+  <template id="todo-item">
+    <li>
+      <input type="checkbox" disabled />
+      <span class="title"></span>
+    </li>
+  </template>
+
+  <script>
+    const todos = [
+      { title: "Купить хлеб", done: false },
+      { title: "Позвонить маме", done: true },
+    ];
+
+    const list = document.getElementById("list");
+    const template = document.getElementById("todo-item");
+
+    todos.forEach((todo) => {
+      const node = template.content.cloneNode(true);
+      const item = node.querySelector("li");
+      const checkbox = node.querySelector("input");
+      const title = node.querySelector(".title");
+
+      title.textContent = todo.title;
+      checkbox.checked = todo.done;
+      if (todo.done) item.classList.add("done");
+
+      list.appendChild(node);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Разделение логики и представления</title>
+  <link rel="stylesheet" href="/shared/demo.css" />
+  <style>
+    .list { display: grid; gap: 10px; }
+    .list a {
+      display: block;
+      padding: 14px 16px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      text-decoration: none;
+      color: inherit;
+    }
+    .list a:hover { border-color: var(--accent); }
+    .list small { display: block; color: var(--muted); margin-top: 4px; }
+    .tag {
+      display: inline-block;
+      margin-right: 6px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <p class="kicker">OTUS · учебные проекты</p>
+    <h1>Разделение логики и представления</h1>
+    <p class="lead">
+      Один и тот же список задач. Сначала всё смешано, потом появляются шаблоны,
+      слои и понятные роли у кода.
+    </p>
+
+    <div class="list">
+      <a href="/01-bad-mixed/">
+        <span class="tag">01</span> Плохой пример: всё в одном месте
+        <small>Данные, правила и HTML живут в одном обработчике</small>
+      </a>
+      <a href="/02-templates/">
+        <span class="tag">02</span> Шаблоны: строки и тег <code>&lt;template&gt;</code>
+        <small>Как отделить разметку от JavaScript</small>
+      </a>
+      <a href="/03-srp/">
+        <span class="tag">03</span> Принцип единственной ответственности
+        <small>Каждый файл отвечает за одну вещь</small>
+      </a>
+      <a href="/04-mvc/">
+        <span class="tag">04</span> MVC на чистом JavaScript
+        <small>Model, View, Controller — три роли</small>
+      </a>
+      <a href="/05-service-layer/">
+        <span class="tag">05</span> Сервисный слой
+        <small>Правила списка задач живут в сервисе, экран только показывает</small>
+      </a>
+      <a href="http://localhost:4200">
+        <span class="tag">06</span> Angular: MVC и сервисы
+        <small>Сначала запустите <code>npm start</code> в папке 06-angular</small>
+      </a>
+      <a href="/07-mvvm/">
+        <span class="tag">07</span> Идея MVVM
+        <small>Экран связан с моделью представления</small>
+      </a>
+      <a href="/08-cqrs/">
+        <span class="tag">08</span> Идея CQRS
+        <small>Команды меняют данные, запросы только читают</small>
+      </a>
+    </div>
+
+    <p class="note">
+      Откройте эту папку через локальный сервер: ES-модули с диска браузер не загрузит.
+      Команда: <code>npx --yes serve .</code> или <code>python3 -m http.server 4173</code>
+    </p>
+  </div>
+</body>
+</html>

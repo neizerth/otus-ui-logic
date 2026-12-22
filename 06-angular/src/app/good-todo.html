@@ -1,0 +1,16 @@
+<div class="row">
+  <input [(ngModel)]="title" type="text" placeholder="Новая задача" />
+  <button type="button" (click)="add()">Добавить</button>
+</div>
+
+<ul>
+  @for (todo of todos; track todo.id) {
+    <li [class.done]="todo.done">
+      <input type="checkbox" [checked]="todo.done" (change)="toggle(todo.id)" />
+      <span>{{ todo.title }}</span>
+      <button class="ghost" type="button" (click)="remove(todo.id)">Удалить</button>
+    </li>
+  }
+</ul>
+
+<p class="meta">Осталось: {{ remaining }}</p>

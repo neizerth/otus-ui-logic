@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>04 · MVC</title>
+  <link rel="stylesheet" href="/shared/demo.css" />
+</head>
+<body>
+  <div class="page">
+    <p class="nav"><a href="/">← все примеры</a></p>
+    <p class="kicker">04 · MVC</p>
+    <h1>Model, View, Controller</h1>
+    <p class="lead">Клик идёт в Controller. Controller меняет Model и просит View перерисоваться.</p>
+
+    <div class="card">
+      <div class="row">
+        <input id="title" type="text" placeholder="Новая задача" />
+        <button id="add">Добавить</button>
+      </div>
+      <ul id="list"></ul>
+      <p class="meta" id="info">Осталось: 0</p>
+    </div>
+
+    <template id="todo-item">
+      <li>
+        <input type="checkbox" />
+        <span class="title"></span>
+        <button class="ghost">Удалить</button>
+      </li>
+    </template>
+
+    <p class="note good">
+      Поток: клик → <code>controller.js</code> → <code>model.js</code> → снова controller → <code>view.js</code>
+    </p>
+  </div>
+  <script type="module" src="/04-mvc/main.js"></script>
+</body>
+</html>

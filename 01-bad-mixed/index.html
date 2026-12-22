@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>01 · Плохой пример</title>
+  <link rel="stylesheet" href="/shared/demo.css" />
+</head>
+<body>
+  <div class="page">
+    <p class="nav"><a href="/">← все примеры</a></p>
+    <p class="kicker">01 · плохой пример</p>
+    <h1>Всё в одном месте</h1>
+    <p class="lead">Данные, правила и отрисовка живут в одном скрипте. Работает, но править больно.</p>
+
+    <div class="card">
+      <div class="row">
+        <input id="title" type="text" placeholder="Новая задача" />
+        <button id="add">Добавить</button>
+      </div>
+      <ul id="list"></ul>
+      <p class="meta" id="info">Осталось: 0</p>
+    </div>
+
+    <p class="note">
+      Откройте <code>app.js</code>. В обработчике клика сразу проверка, массив, HTML и счётчик.
+    </p>
+  </div>
+  <script src="/01-bad-mixed/app.js"></script>
+</body>
+</html>

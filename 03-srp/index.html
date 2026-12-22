@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>03 · SRP</title>
+  <link rel="stylesheet" href="/shared/demo.css" />
+</head>
+<body>
+  <div class="page">
+    <p class="nav"><a href="/">← все примеры</a></p>
+    <p class="kicker">03 · единственная ответственность</p>
+    <h1>Каждый файл делает одну работу</h1>
+    <p class="lead">Правило списка, отрисовка и реакция на кнопки разнесены по разным модулям.</p>
+
+    <div class="card">
+      <div class="row">
+        <input id="title" type="text" placeholder="Новая задача" />
+        <button id="add">Добавить</button>
+      </div>
+      <ul id="list"></ul>
+      <p class="meta" id="info">Осталось: 0</p>
+    </div>
+
+    <template id="todo-item">
+      <li>
+        <input type="checkbox" />
+        <span class="title"></span>
+        <button class="ghost">Удалить</button>
+      </li>
+    </template>
+
+    <p class="note good">
+      <code>model.js</code> — данные и правила.
+      <code>view.js</code> — экран.
+      <code>main.js</code> — связывает кнопку с моделью и экраном.
+    </p>
+  </div>
+  <script type="module" src="/03-srp/main.js"></script>
+</body>
+</html>

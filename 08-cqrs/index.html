@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>08 · CQRS</title>
+  <link rel="stylesheet" href="/shared/demo.css" />
+</head>
+<body>
+  <div class="page">
+    <p class="nav"><a href="/">← все примеры</a></p>
+    <p class="kicker">08 · идея CQRS</p>
+    <h1>Команды отдельно, запросы отдельно</h1>
+    <p class="lead">Кнопка отправляет команду. Экран после этого только спрашивает данные запросом.</p>
+
+    <div class="card">
+      <div class="row">
+        <input id="title" type="text" placeholder="Новая задача" />
+        <button id="add">Добавить</button>
+      </div>
+      <ul id="list"></ul>
+      <p class="meta" id="info">Осталось: 0</p>
+    </div>
+
+    <template id="todo-item">
+      <li>
+        <input type="checkbox" />
+        <span class="title"></span>
+      </li>
+    </template>
+
+    <p class="note good">
+      <code>commands.js</code> меняет список.
+      <code>queries.js</code> только читает.
+      В консоли видно, какой вызов был командой, а какой запросом.
+    </p>
+  </div>
+  <script type="module" src="/08-cqrs/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<div class="page">
+  <p class="kicker">06 · Angular</p>
+  <h1>Компонент и сервис</h1>
+  <p class="lead">
+    Шаблон — представление. Класс компонента принимает действия.
+    Сервис хранит данные и правила.
+  </p>
+
+  <div class="filters">
+    <button type="button" [class.active]="mode === 'bad'" (click)="mode = 'bad'">
+      Плохо: всё в компоненте
+    </button>
+    <button type="button" [class.active]="mode === 'good'" (click)="mode = 'good'">
+      Хорошо: есть сервис
+    </button>
+  </div>
+
+  <div class="card">
+    @if (mode === 'bad') {
+      <app-bad-todo />
+    } @else {
+      <app-good-todo />
+    }
+  </div>
+
+  @if (mode === 'bad') {
+    <p class="note">
+      Откройте <code>bad-todo.ts</code>: массив, проверки и подсчёт живут в компоненте.
+    </p>
+  } @else {
+    <p class="note good">
+      Откройте <code>good-todo.ts</code> и <code>todo.service.ts</code>:
+      компонент только вызывает сервис.
+    </p>
+  }
+</div>

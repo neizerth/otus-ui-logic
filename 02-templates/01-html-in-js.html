@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>02 · HTML в JavaScript</title>
+  <link rel="stylesheet" href="/shared/demo.css" />
+</head>
+<body>
+  <div class="page">
+    <p class="nav"><a href="/02-templates/">← шаблоны</a></p>
+    <p class="kicker">02 · шаблоны · плохой способ</p>
+    <h1>HTML внутри JavaScript</h1>
+    <p class="lead">Разметка спрятана в строках. Её трудно читать и легко сломать кавычкой.</p>
+
+    <div class="card">
+      <ul id="list"></ul>
+    </div>
+
+    <p class="note">Смотрите скрипт внизу этой страницы: весь HTML задачи — одна строка.</p>
+  </div>
+
+  <script>
+    const todos = [
+      { title: "Купить хлеб", done: false },
+      { title: "Позвонить маме", done: true },
+    ];
+
+    const list = document.getElementById("list");
+
+    // Представление собрано строкой. Данные и HTML перемешаны.
+    list.innerHTML = todos
+      .map((todo) => {
+        return `
+          <li class="${todo.done ? "done" : ""}">
+            <input type="checkbox" ${todo.done ? "checked" : ""} disabled />
+            <span>${todo.title}</span>
+          </li>
+        `;
+      })
+      .join("");
+  </script>
+</body>
+</html>
